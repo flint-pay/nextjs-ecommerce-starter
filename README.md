@@ -23,9 +23,9 @@ Open http://localhost:3000. Pick a print and size, add it to your cart, change t
 
 ## Connect a sandbox
 
-1. [Create a shop](https://developers.withflintpay.com/docs/guides/shops#create-a-shop-in-the-dashboard) in a Flint sandbox. Add a product, configure any required delivery and stock settings, and copy the `shop_…` ID from its public URL.
+1. [Create a shop](https://developers.withflintpay.com/docs/guides/shops?ref=github-nextjs-ecommerce-starter#create-a-shop-in-the-dashboard) in a Flint sandbox. Add a product, configure any required delivery and stock settings, and copy the `shop_…` ID from its public URL.
 2. Copy `.env.example` to `.env.local`. Set `FLINT_SHOP_ID` to that ID and keep `FLINT_MODE=test`. Restart the dev server. Both settings are public. Never enter a secret or API key.
-3. Check that the store shows **Test shop**, add an item and choose **Open test checkout**. This creates a sandbox order. Use [test payment details](https://developers.withflintpay.com/reference/test-cards) and an email address you control. Check the order in the same sandbox.
+3. Check that the store shows **Test shop**, add an item and choose **Open test checkout**. This creates a sandbox order. Use [test payment details](https://developers.withflintpay.com/reference/test-cards?ref=github-nextjs-ecommerce-starter) and an email address you control. Check the order in the same sandbox.
 
 ## Deploy on Vercel
 
@@ -36,13 +36,13 @@ For real sales, use an active live shop, complete payment setup and set its ID a
 ## Customize
 
 - Edit `app/store.tsx` and `app/shop.css` for the UI, `app/sample.ts` and `public/` for the sample.
-- `app/shop.ts` uses the [public Shops API](https://developers.withflintpay.com/docs/guides/shops#build-your-own-cart). Products with variants and simple bundles share a cart. Options with modifiers open the hosted shop with a separate cart. Subtotals include quantity breaks. Checkout confirms the final price, promotions, delivery and tax.
+- `app/shop.ts` uses the [public Shops API](https://developers.withflintpay.com/docs/guides/shops?ref=github-nextjs-ecommerce-starter#build-your-own-cart). Products with variants and simple bundles share a cart. Options with modifiers open the hosted shop with a separate cart. Subtotals include quantity breaks. Checkout confirms the final price, promotions, delivery and tax.
 - The tab keeps item IDs, quantities and a private cart key in session storage. Empty the cart to start a new one. With storage blocked, the cart lasts until navigation. Keep the key, resolution context and checkout URL out of logs and analytics.
-- [Set the shop’s return URLs](https://developers.withflintpay.com/docs/guides/shops#send-buyers-back-to-your-page) to return buyers to your domain. Use the storefront root for cancellation. A return to your site does not confirm payment. Verify paid orders in the Dashboard or handle signed [webhooks](https://developers.withflintpay.com/docs/guides/webhooks) on a separate backend before fulfilling.
+- [Set the shop’s return URLs](https://developers.withflintpay.com/docs/guides/shops?ref=github-nextjs-ecommerce-starter#send-buyers-back-to-your-page) to return buyers to your domain. Use the storefront root for cancellation. A return to your site does not confirm payment. Verify paid orders in the Dashboard or handle signed [webhooks](https://developers.withflintpay.com/docs/guides/webhooks?ref=github-nextjs-ecommerce-starter) on a separate backend before fulfilling.
 
 ## Already taking payments with Stripe?
 
-If you use a separate payment link for every print, this cart lets a buyer order several prints together. The store reads a Flint catalog. It does not import your Stripe products or payment links. You can [connect an eligible Stripe account](https://developers.withflintpay.com/docs/guides/own-stripe-account) before your first live Flint payment. [Flint fees](https://withflintpay.com/pricing) apply in addition to Stripe fees.
+If you use a separate payment link for every print, this cart lets a buyer order several prints together. The store reads a Flint catalog. It does not import your Stripe products or payment links. You can [connect an eligible Stripe account](https://developers.withflintpay.com/docs/guides/own-stripe-account?ref=github-nextjs-ecommerce-starter) before your first live Flint payment. [Flint fees](https://withflintpay.com/pricing?ref=github-nextjs-ecommerce-starter) apply in addition to Stripe fees.
 
 Need the payment form inside your app? Use [Next.js embedded checkout](https://github.com/flint-pay/nextjs-headless-checkout). To start fulfillment after payment, see the [Node.js webhook receiver](https://github.com/flint-pay/node-webhook-receiver).
 
